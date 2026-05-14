@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="uz">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Aqlli Sug'orish — Dashboard</title>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+        <style>
+            /* ════════════════════════════════════════════
+   ROOT & RESET
+════════════════════════════════════════════ */
+            :root {
+                --bg: #07111f;
+                --bg2: #0b1929;
+                --bg3: #0f2035;
+                --card: #0d1e30;
+                --card2: #132540;
+                --border: rgba(56, 189, 248, 0.1);
+                --border2: rgba(56, 189, 248, 0.22);
+                --border3: rgba(56, 189, 248, 0.4);
+
+                --blue: #38bdf8;
+                --blue2: #7dd3fc;
+                --green: #34d399;
+                --green2: #6ee7b7;
+                --red: #f87171;
+                --orange: #fb923c;
+                --yellow: #fbbf24;
+
+                --text: #e2f0fb;
+                --text2: #7aadcc;
+                --text3: #3d6b89;
+
+                --r-sm: 10px;
+                --r-md: 16px;
+                --r-lg: 22px;
+
+                --shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+            }
+
+            *,
+            *::before,
+            *::after {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'Outfit', sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                min-height: 100vh;
+                overflow-x: hidden;
+            }
+
+            /* Scrollbar */
+            ::-webkit-scrollbar {
+                width: 5px;
+            }
+            ::-webkit-scrollbar-track {
+                background: var(--bg);
+            }
+            ::-webkit-scrollbar-thumb {
+                background: var(--blue);
+                border-radius: 99px;
+            }
+
+            /* Grid BG */
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                background-image: linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+                background-size: 48px 48px;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            /* Glow */
+            body::after {
+                content: '';
+                position: fixed;
+                top: -200px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 900px;
+                height: 500px;
+                background: radial-gradient(ellipse, rgba(56, 189, 248, 0.07) 0%, transparent 70%);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            /* ════════════════════════════════════════════
+   LAYOUT
+════════════════════════════════════════════ */
+            .app {
+                position: relative;
+                z-index: 1;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            /* ─── TOP BAR ─── */
+            .topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 24px;
+                background: rgba(7, 17, 31, 0.85);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid var(--border);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .topbar-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .logo-icon {
+                width: 38px;
+                height: 38px;
+                background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            }
+
+            .logo-text {
+                font-size: 17px;
+                font-weight: 700;
+                letter-spacing: -0.3px;
+            }
+
+            .logo-text span {
+                color: var(--blue);
+            }
+
+            .topbar-right {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .status-chip {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                background: rgba(52, 211, 153, 0.1);
+                border: 1px solid rgba(52, 211, 153, 0.25);
+                border-radius: 99px;
+                padding: 5px 13px;
+                font-size: 12px;
+                font-family: 'DM Mono', monospace;
+                color: var(--green);
+            }
+
+            .status-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: var(--green);
+                animation: blink 2s infinite;
+            }
+
+            @keyframes blink {
+                0%,
+                100% {
+                    opacity: 1;
+                    box-shadow: 0 0 6px var(--green);
+                }
+                50% {
+                    opacity: 0.4;
+                    box-shadow: none;
+                }
+            }
+
+            .time-chip {
+                font-family: 'DM Mono', monospace;
+                font-size: 12px;
+                color: var(--text3);
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 5px 12px;
+            }
+
+            /* ─── NAV TABS ─── */
+            .nav-tabs {
+                display: flex;
+                background: rgba(7, 17, 31, 0.6);
+                border-bottom: 1px solid var(--border);
+                padding: 0 24px;
+                gap: 4px;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .nav-tabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            .tab {
+                flex-shrink: 0;
+                padding: 13px 20px;
+                background: none;
+                border: none;
+                color: var(--text3);
+                font-family: 'Outfit', sans-serif;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: color 0.2s;
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 7px;
+            }
+
+            .tab::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, var(--blue), var(--green));
+                transition: width 0.3s;
+                border-radius: 2px;
+            }
+
+            .tab:hover {
+                color: var(--text2);
+            }
+            .tab.active {
+                color: var(--blue);
+            }
+            .tab.active::after {
+                width: 70%;
+            }
+
+            .tab-icon {
+                font-size: 15px;
+            }
+
+            /* ─── SCREENS ─── */
+            .screen {
+                display: none;
+                padding: 24px;
+                animation: screenIn 0.35s ease;
+            }
+            .screen.active {
+                display: block;
+            }
+
+            @keyframes screenIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(12px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* ════════════════════════════════════════════
+   DASHBOARD SCREEN
+════════════════════════════════════════════ */
+
+            /* ─── MOISTURE HERO ─── */
+            .moisture-hero {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-lg);
+                padding: 28px;
+                margin-bottom: 20px;
+                position: relative;
+                overflow: hidden;
+                animation: cardIn 0.4s 0.05s ease both;
+            }
+
+            .moisture-hero::before {
+                content: '';
+                position: absolute;
+                top: -60px;
+                right: -60px;
+                width: 200px;
+                height: 200px;
+                background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+                pointer-events: none;
+            }
+
+            .hero-top {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                margin-bottom: 24px;
+            }
+
+            .hero-label {
+                font-size: 12px;
+                font-family: 'DM Mono', monospace;
+                color: var(--text3);
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                margin-bottom: 6px;
+            }
+
+            .hero-value {
+                font-size: 64px;
+                font-weight: 800;
+                line-height: 1;
+                letter-spacing: -3px;
+                transition: color 0.5s;
+            }
+
+            .hero-unit {
+                font-size: 28px;
+                font-weight: 400;
+                opacity: 0.6;
+            }
+
+            .hero-status {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 14px;
+                border-radius: 99px;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.3px;
+                margin-top: 10px;
+            }
+
+            /* Ring gauge */
+            .gauge-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .gauge-svg {
+                width: 110px;
+                height: 110px;
+            }
+
+            .gauge-track {
+                fill: none;
+                stroke: var(--bg3);
+                stroke-width: 10;
+            }
+
+            .gauge-fill {
+                fill: none;
+                stroke-width: 10;
+                stroke-linecap: round;
+                transform: rotate(-90deg);
+                transform-origin: 50% 50%;
+                transition:
+                    stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1),
+                    stroke 0.5s;
+            }
+
+            /* Progress bar */
+            .prog-bar-wrap {
+                margin-top: 4px;
+            }
+
+            .prog-labels {
+                display: flex;
+                justify-content: space-between;
+                font-size: 11px;
+                color: var(--text3);
+                font-family: 'DM Mono', monospace;
+                margin-bottom: 8px;
+            }
+
+            .prog-track {
+                height: 8px;
+                background: var(--bg3);
+                border-radius: 99px;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .prog-zones {
+                position: absolute;
+                inset: 0;
+                display: flex;
+            }
+
+            .zone-dry {
+                background: rgba(248, 113, 113, 0.15);
+                flex: 30;
+            }
+            .zone-ok {
+                background: rgba(251, 191, 36, 0.1);
+                flex: 30;
+            }
+            .zone-wet {
+                background: rgba(52, 211, 153, 0.1);
+                flex: 40;
+            }
+
+            .prog-fill {
+                height: 100%;
+                border-radius: 99px;
+                transition:
+                    width 1s cubic-bezier(0.4, 0, 0.2, 1),
+                    background 0.5s;
+                position: relative;
+                z-index: 1;
+            }
+
+            .prog-thumb {
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                border: 2px solid var(--bg);
+                position: absolute;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                transition:
+                    left 1s cubic-bezier(0.4, 0, 0.2, 1),
+                    background 0.5s;
+                z-index: 2;
+                box-shadow: 0 0 8px currentColor;
+            }
+
+            /* ─── STAT CARDS ROW ─── */
+            .stat-row {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+                margin-bottom: 20px;
+            }
+
+            .stat-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-md);
+                padding: 18px;
+                transition:
+                    border-color 0.25s,
+                    transform 0.2s;
+                animation: cardIn 0.4s ease both;
+            }
+
+            .stat-card:hover {
+                border-color: var(--border2);
+                transform: translateY(-2px);
+            }
+
+            .stat-card:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+            .stat-card:nth-child(2) {
+                animation-delay: 0.15s;
+            }
+            .stat-card:nth-child(3) {
+                animation-delay: 0.2s;
+            }
+
+            @keyframes cardIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(14px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .stat-icon {
+                font-size: 22px;
+                margin-bottom: 10px;
+            }
+
+            .stat-lbl {
+                font-size: 11px;
+                color: var(--text3);
+                font-family: 'DM Mono', monospace;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                margin-bottom: 4px;
+            }
+
+            .stat-val {
+                font-size: 22px;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+            }
+
+            .stat-sub {
+                font-size: 11px;
+                color: var(--text3);
+                margin-top: 3px;
+            }
+
+            /* ─── PUMP CARD ─── */
+            .pump-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-lg);
+                padding: 22px 24px;
+                margin-bottom: 20px;
+                animation: cardIn 0.4s 0.25s ease both;
+            }
+
+            .pump-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+            }
+
+            .pump-title {
+                font-size: 14px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--text2);
+            }
+
+            .mode-badge {
+                font-size: 11px;
+                font-family: 'DM Mono', monospace;
+                padding: 3px 10px;
+                border-radius: 6px;
+                letter-spacing: 0.5px;
+            }
+
+            .mode-auto {
+                background: rgba(56, 189, 248, 0.12);
+                color: var(--blue);
+                border: 1px solid rgba(56, 189, 248, 0.25);
+            }
+            .mode-manual {
+                background: rgba(251, 191, 36, 0.12);
+                color: var(--yellow);
+                border: 1px solid rgba(251, 191, 36, 0.25);
+            }
+
+            .pump-body {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+
+            /* Big toggle */
+            .toggle-wrap {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .pump-btn {
+                width: 72px;
+                height: 72px;
+                border-radius: 50%;
+                border: 2px solid var(--border2);
+                background: var(--bg3);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                transition: all 0.25s;
+                position: relative;
+                box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+            }
+
+            .pump-btn::before {
+                content: '';
+                position: absolute;
+                inset: -6px;
+                border-radius: 50%;
+                border: 1px solid rgba(56, 189, 248, 0.1);
+                transition: opacity 0.3s;
+            }
+
+            .pump-btn:hover {
+                border-color: var(--blue);
+                transform: scale(1.05);
+            }
+
+            .pump-btn.on {
+                border-color: var(--green);
+                background: rgba(52, 211, 153, 0.12);
+                box-shadow: 0 0 30px rgba(52, 211, 153, 0.25);
+            }
+
+            .pump-btn.on::before {
+                border-color: rgba(52, 211, 153, 0.2);
+            }
+
+            .pump-label {
+                font-size: 11px;
+                font-family: 'DM Mono', monospace;
+                color: var(--text3);
+                letter-spacing: 1px;
+            }
+
+            /* Pump info */
+            .pump-info {
+                flex: 1;
+            }
+
+            .pump-state {
+                font-size: 28px;
+                font-weight: 800;
+                letter-spacing: -1px;
+                margin-bottom: 4px;
+                transition: color 0.3s;
+            }
+
+            .pump-desc {
+                font-size: 13px;
+                color: var(--text2);
+                line-height: 1.5;
+                margin-bottom: 16px;
+            }
+
+            /* Mode switch */
+            .mode-switch-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .mode-lbl {
+                font-size: 12px;
+                color: var(--text3);
+                font-family: 'DM Mono', monospace;
+            }
+
+            /* Toggle switch */
+            .toggle-switch {
+                position: relative;
+                width: 46px;
+                height: 26px;
+                cursor: pointer;
+            }
+
+            .toggle-switch input {
+                display: none;
+            }
+
+            .toggle-track {
+                position: absolute;
+                inset: 0;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: 99px;
+                transition:
+                    background 0.3s,
+                    border-color 0.3s;
+            }
+
+            .toggle-switch input:checked ~ .toggle-track {
+                background: rgba(251, 191, 36, 0.2);
+                border-color: rgba(251, 191, 36, 0.4);
+            }
+
+            .toggle-knob {
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 18px;
+                height: 18px;
+                background: var(--text3);
+                border-radius: 50%;
+                transition:
+                    transform 0.3s,
+                    background 0.3s;
+            }
+
+            .toggle-switch input:checked ~ .toggle-track .toggle-knob {
+                transform: translateX(20px);
+                background: var(--yellow);
+            }
+
+            /* ─── MINI CHART ─── */
+            .chart-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-lg);
+                padding: 20px 22px;
+                animation: cardIn 0.4s 0.3s ease both;
+            }
+
+            .chart-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 18px;
+            }
+
+            .chart-title {
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--text2);
+                display: flex;
+                align-items: center;
+                gap: 7px;
+            }
+
+            .chart-legend {
+                display: flex;
+                gap: 14px;
+                font-size: 11px;
+                font-family: 'DM Mono', monospace;
+                color: var(--text3);
+            }
+
+            .leg-dot {
+                display: inline-block;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                margin-right: 4px;
+            }
+
+            .chart-svg-wrap {
+                width: 100%;
+                overflow: hidden;
+                border-radius: 8px;
+            }
+
+            .chart-svg {
+                width: 100%;
+                height: 120px;
+            }
+
+            /* ════════════════════════════════════════════
+   HISTORY SCREEN
+════════════════════════════════════════════ */
+            .history-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+            }
+
+            .history-title {
+                font-size: 18px;
+                font-weight: 700;
+            }
+
+            .filter-row {
+                display: flex;
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 6px 14px;
+                border-radius: 8px;
+                border: 1px solid var(--border);
+                background: var(--card);
+                color: var(--text3);
+                font-size: 12px;
+                font-family: 'DM Mono', monospace;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .filter-btn:hover,
+            .filter-btn.active {
+                border-color: var(--blue);
+                color: var(--blue);
+                background: rgba(56, 189, 248, 0.08);
+            }
+
+            /* Big chart */
+            .big-chart-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-lg);
+                padding: 22px;
+                margin-bottom: 20px;
+            }
+
+            .big-chart-svg {
+                width: 100%;
+                height: 200px;
+            }
+
+            /* History table */
+            .hist-table-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-lg);
+                overflow: hidden;
+            }
+
+            .hist-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .hist-table th {
+                background: var(--card2);
+                padding: 12px 16px;
+                text-align: left;
+                font-size: 11px;
+                font-family: 'DM Mono', monospace;
+                color: var(--text3);
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .hist-table td {
+                padding: 12px 16px;
+                border-bottom: 1px solid var(--border);
+                font-size: 13px;
+                color: var(--text2);
+                transition: background 0.15s;
+            }
+
+            .hist-table tr:last-child td {
+                border-bottom: none;
+            }
+            .hist-table tr:hover td {
+                background: rgba(56, 189, 248, 0.03);
+            }
+
+            .hist-table td:first-child {
+                font-family: 'DM Mono', monospace;
+                font-size: 12px;
+                color: var(--text3);
+            }
+
+            .hist-bar {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .hist-bar-track {
+                flex: 1;
+                height: 6px;
+                background: var(--bg3);
+                border-radius: 99px;
+                overflow: hidden;
+            }
+
+            .hist-bar-fill {
+                height: 100%;
+                border-radius: 99px;
+                transition: width 0.8s;
+            }
+
+            .pump-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                padding: 2px 10px;
+                border-radius: 99px;
+                font-size: 11px;
+                font-weight: 600;
+                font-family: 'DM Mono', monospace;
+            }
+
+            .pill-on {
+                background: rgba(52, 211, 153, 0.12);
+                color: var(--green);
+                border: 1px solid rgba(52, 211, 153, 0.2);
+            }
+            .pill-off {
+                background: rgba(248, 113, 113, 0.12);
+                color: var(--red);
+                border: 1px solid rgba(248, 113, 113, 0.2);
+            }
+
+            /* ════════════════════════════════════════════
+   SETTINGS SCREEN
+════════════════════════════════════════════ */
+            .settings-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 18px;
+            }
+
+            @media (max-width: 600px) {
+                .settings-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .set-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-lg);
+                padding: 22px;
+                animation: cardIn 0.4s ease both;
+            }
+
+            .set-card-title {
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--text2);
+                margin-bottom: 20px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .set-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 18px;
+            }
+
+            .set-row:last-child {
+                margin-bottom: 0;
+            }
+
+            .set-lbl {
+                font-size: 13px;
+                color: var(--text);
+            }
+
+            .set-sub {
+                font-size: 11px;
+                color: var(--text3);
+                margin-top: 2px;
+            }
+
+            /* Range input */
+            .range-wrap {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                margin-top: 8px;
+            }
+
+            input[type='range'] {
+                -webkit-appearance: none;
+                flex: 1;
+                height: 5px;
+                background: var(--bg3);
+                border-radius: 99px;
+                outline: none;
+            }
+
+            input[type='range']::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: var(--blue);
+                cursor: pointer;
+                box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+            }
+
+            .range-val {
+                font-family: 'DM Mono', monospace;
+                font-size: 13px;
+                color: var(--blue);
+                min-width: 36px;
+                text-align: right;
+            }
+
+            /* Number input */
+            .num-input-wrap {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: 10px;
+                padding: 6px 10px;
+            }
+
+            .num-btn {
+                width: 24px;
+                height: 24px;
+                border-radius: 6px;
+                border: 1px solid var(--border2);
+                background: var(--card2);
+                color: var(--blue);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                line-height: 1;
+                transition: background 0.2s;
+            }
+
+            .num-btn:hover {
+                background: rgba(56, 189, 248, 0.15);
+            }
+
+            .num-val {
+                font-family: 'DM Mono', monospace;
+                font-size: 15px;
+                color: var(--text);
+                min-width: 32px;
+                text-align: center;
+            }
+
+            /* Save btn */
+            .save-btn {
+                width: 100%;
+                padding: 13px;
+                margin-top: 22px;
+                border-radius: var(--r-md);
+                border: none;
+                background: linear-gradient(135deg, #0284c7, #38bdf8);
+                color: white;
+                font-family: 'Outfit', sans-serif;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition:
+                    opacity 0.2s,
+                    transform 0.15s;
+                letter-spacing: 0.3px;
+            }
+
+            .save-btn:hover {
+                opacity: 0.9;
+                transform: translateY(-1px);
+            }
+            .save-btn:active {
+                transform: scale(0.98);
+            }
+
+            /* Device info card */
+            .device-info-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-lg);
+                padding: 22px;
+                grid-column: 1 / -1;
+            }
+
+            .device-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 0;
+                border-bottom: 1px solid var(--border);
+                font-size: 13px;
+            }
+
+            .device-row:last-child {
+                border: none;
+            }
+
+            .device-key {
+                color: var(--text3);
+                font-family: 'DM Mono', monospace;
+                font-size: 12px;
+            }
+            .device-val {
+                color: var(--text);
+                font-weight: 500;
+            }
+
+            /* Notification card */
+            .notif-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--r-lg);
+                padding: 22px;
+            }
+
+            /* ════════════════════════════════════════════
+   BOTTOM NAV (mobile)
+════════════════════════════════════════════ */
+            .bottom-nav {
+                display: none;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: rgba(7, 17, 31, 0.95);
+                backdrop-filter: blur(20px);
+                border-top: 1px solid var(--border);
+                padding: 8px 0 env(safe-area-inset-bottom);
+                z-index: 100;
+            }
+
+            .bnav-items {
+                display: flex;
+                justify-content: space-around;
+            }
+
+            .bnav-btn {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+                padding: 8px 20px;
+                background: none;
+                border: none;
+                color: var(--text3);
+                cursor: pointer;
+                transition: color 0.2s;
+                font-family: 'Outfit', sans-serif;
+            }
+
+            .bnav-btn .bi {
+                font-size: 20px;
+            }
+            .bnav-btn span {
+                font-size: 10px;
+            }
+            .bnav-btn.active {
+                color: var(--blue);
+            }
+
+            @media (max-width: 640px) {
+                .nav-tabs {
+                    display: none;
+                }
+                .bottom-nav {
+                    display: block;
+                }
+                .screen {
+                    padding-bottom: 80px;
+                }
+                .stat-row {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .stat-row .stat-card:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+
+            /* Toast */
+            .toast {
+                position: fixed;
+                bottom: 90px;
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                background: var(--card2);
+                border: 1px solid var(--border2);
+                border-radius: 12px;
+                padding: 12px 20px;
+                font-size: 13px;
+                color: var(--text);
+                opacity: 0;
+                pointer-events: none;
+                transition:
+                    opacity 0.3s,
+                    transform 0.3s;
+                z-index: 999;
+                white-space: nowrap;
+                box-shadow: var(--shadow);
+            }
+
+            .toast.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="app">
+            <!-- ═══ TOP BAR ═══ -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="logo-icon">💧</div>
+                    <div class="logo-text">Aqlli <span>Sug'orish</span></div>
+                </div>
+                <div class="topbar-right">
+                    <div class="status-chip">
+                        <div class="status-dot"></div>
+                        Qurilma online
+                    </div>
+                    <div class="time-chip" id="clock">--:--:--</div>
+                </div>
+            </header>
+
+            <!-- ═══ TABS ═══ -->
+            <nav class="nav-tabs">
+                <button class="tab active" onclick="openTab('dashboard', this)"><span class="tab-icon">🏠</span> Dashboard</button>
+                <button class="tab" onclick="openTab('history', this)"><span class="tab-icon">📊</span> Tarix</button>
+                <button class="tab" onclick="openTab('settings', this)"><span class="tab-icon">⚙️</span> Sozlamalar</button>
+            </nav>
+
+            <!-- ══════════════════════════════════════════
+       SCREEN 1: DASHBOARD
+  ══════════════════════════════════════════ -->
+            <div class="screen active" id="screen-dashboard">
+                <!-- Moisture Hero -->
+                <div class="moisture-hero">
+                    <div class="hero-top">
+                        <div>
+                            <div class="hero-label">Tuproq Namligi</div>
+                            <div class="hero-value" id="moisture-val"><span id="moisture-num">--</span><span class="hero-unit">%</span></div>
+                            <div class="hero-status" id="moisture-status">⏳ Yuklanmoqda...</div>
+                        </div>
+                        <div class="gauge-wrap">
+                            <svg class="gauge-svg" viewBox="0 0 110 110">
+                                <circle class="gauge-track" cx="55" cy="55" r="42" />
+                                <circle class="gauge-fill" id="gauge-fill" cx="55" cy="55" r="42" stroke-dasharray="264" stroke-dashoffset="264" stroke="#38bdf8" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="prog-bar-wrap">
+                        <div class="prog-labels"><span>0%</span><span>Quruq</span><span>Normal</span><span>Nam</span><span>100%</span></div>
+                        <div class="prog-track">
+                            <div class="prog-zones">
+                                <div class="zone-dry"></div>
+                                <div class="zone-ok"></div>
+                                <div class="zone-wet"></div>
+                            </div>
+                            <div class="prog-fill" id="prog-fill" style="width: 0%"></div>
+                            <div class="prog-thumb" id="prog-thumb" style="left: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat Cards -->
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-lbl">Jami Suv</div>
+                        <div class="stat-val" id="total-water">0.0 L</div>
+                        <div class="stat-sub">Umumiy sarflanma</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-lbl">Bugun</div>
+                        <div class="stat-val" id="today-water">0.0 L</div>
+                        <div class="stat-sub">Bugungi sarflanma</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-lbl">Nasos Vaqti</div>
+                        <div class="stat-val" id="pump-time">0 min</div>
+                        <div class="stat-sub">Bugun ishlagan</div>
+                    </div>
+                </div>
+
+                <!-- Pump Card -->
+                <div class="pump-card">
+                    <div class="pump-header">
+                        <div class="pump-title">⚡ Nasos Boshqaruvi</div>
+                        <div class="mode-badge mode-auto" id="mode-badge">AVTO</div>
+                    </div>
+                    <div class="pump-body">
+                        <div class="toggle-wrap">
+                            <button class="pump-btn" id="pump-btn" onclick="togglePump()">💧</button>
+                            <span class="pump-label" id="pump-btn-label">O'CHIQ</span>
+                        </div>
+                        <div class="pump-info">
+                            <div class="pump-state" id="pump-state" style="color: var(--red)">O'CHIRILGAN</div>
+                            <div class="pump-desc" id="pump-desc">Namlik yetarli yoki avtomatik boshqaruv faol. Nasos o'chirilgan holda.</div>
+                            <div class="mode-switch-row">
+                                <span class="mode-lbl">QOIDA:</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="manual-toggle" onchange="toggleManual()" />
+                                    <div class="toggle-track">
+                                        <div class="toggle-knob"></div>
+                                    </div>
+                                </label>
+                                <span class="mode-lbl" id="manual-label">Avtomatik</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Chart -->
+                <div class="chart-card">
+                    <div class="chart-top">
+                        <div class="chart-title">📈 So'nggi 10 ta o'lchov</div>
+                        <div class="chart-legend">
+                            <span><span class="leg-dot" style="background: var(--blue)"></span>Namlik</span>
+                            <span><span class="leg-dot" style="background: var(--green)"></span>Nasos</span>
+                        </div>
+                    </div>
+                    <div class="chart-svg-wrap">
+                        <svg class="chart-svg" id="mini-chart" viewBox="0 0 500 120" preserveAspectRatio="none">
+                            <!-- generated by JS -->
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════
+       SCREEN 2: HISTORY
+  ══════════════════════════════════════════ -->
+            <div class="screen" id="screen-history">
+                <div class="history-header">
+                    <div class="history-title">📊 Ma'lumotlar Tarixi</div>
+                    <div class="filter-row">
+                        <button class="filter-btn active" onclick="setFilter('all', this)">Barchasi</button>
+                        <button class="filter-btn" onclick="setFilter('pump', this)">Nasos</button>
+                        <button class="filter-btn" onclick="setFilter('dry', this)">Quruq</button>
+                    </div>
+                </div>
+
+                <!-- Big Chart -->
+                <div class="big-chart-card">
+                    <div class="chart-top" style="margin-bottom: 14px">
+                        <div class="chart-title">📉 Namlik grafigi (so'nggi 20 ta)</div>
+                    </div>
+                    <svg class="big-chart-svg" id="big-chart" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+                </div>
+
+                <!-- Table -->
+                <div class="hist-table-card">
+                    <table class="hist-table">
+                        <thead>
+                            <tr>
+                                <th>Vaqt</th>
+                                <th>Namlik</th>
+                                <th>Ko'rsatkich</th>
+                                <th>Nasos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hist-tbody">
+                            <!-- generated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════
+       SCREEN 3: SETTINGS
+  ══════════════════════════════════════════ -->
+            <div class="screen" id="screen-settings">
+                <div class="settings-grid">
+                    <!-- Threshold Settings -->
+                    <div class="set-card">
+                        <div class="set-card-title">🎚️ Namlik Chegaralari</div>
+
+                        <div class="set-row" style="flex-direction: column; align-items: flex-start">
+                            <div>
+                                <div class="set-lbl">Quruq chegara (Nasos yoqiladi)</div>
+                                <div class="set-sub">Namlik bu darajadan pastga tushsa nasos ishga tushadi</div>
+                            </div>
+                            <div class="range-wrap">
+                                <input type="range" min="10" max="50" value="30" id="dry-range" oninput="document.getElementById('dry-val').textContent = this.value + '%'" />
+                                <span class="range-val" id="dry-val">30%</span>
+                            </div>
+                        </div>
+
+                        <div class="set-row" style="flex-direction: column; align-items: flex-start">
+                            <div>
+                                <div class="set-lbl">Nam chegara (Nasos o'chadi)</div>
+                                <div class="set-sub">Namlik bu darajadan oshsa nasos to'xtaydi</div>
+                            </div>
+                            <div class="range-wrap">
+                                <input type="range" min="50" max="90" value="60" id="wet-range" oninput="document.getElementById('wet-val').textContent = this.value + '%'" />
+                                <span class="range-val" id="wet-val">60%</span>
+                            </div>
+                        </div>
+
+                        <button class="save-btn" onclick="saveSettings()">💾 Saqlash</button>
+                    </div>
+
+                    <!-- Interval Settings -->
+                    <div class="set-card">
+                        <div class="set-card-title">⏱️ O'lchov Oralig'i</div>
+
+                        <div class="set-row" style="flex-direction: column; align-items: flex-start; gap: 14px">
+                            <div>
+                                <div class="set-lbl">Sensor o'lchov oralig'i</div>
+                                <div class="set-sub">ESP32 qancha vaqtda bir o'lchaydi</div>
+                            </div>
+                            <div class="num-input-wrap">
+                                <button class="num-btn" onclick="changeInterval(-5)">−</button>
+                                <span class="num-val" id="interval-val">30</span>
+                                <button class="num-btn" onclick="changeInterval(5)">+</button>
+                                <span style="font-size: 12px; color: var(--text3); margin-left: 4px">soniya</span>
+                            </div>
+                        </div>
+
+                        <div class="set-row" style="margin-top: 20px">
+                            <div>
+                                <div class="set-lbl">Bildirishnomalar</div>
+                                <div class="set-sub">Kritik holat xabarlari</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked />
+                                <div class="toggle-track"><div class="toggle-knob"></div></div>
+                            </label>
+                        </div>
+
+                        <div class="set-row">
+                            <div>
+                                <div class="set-lbl">Avtomatik rejim</div>
+                                <div class="set-sub">Sensor asosida boshqaruv</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked id="auto-setting" />
+                                <div class="toggle-track"><div class="toggle-knob"></div></div>
+                            </label>
+                        </div>
+
+                        <button class="save-btn" onclick="saveSettings()">💾 Saqlash</button>
+                    </div>
+
+                    <!-- Device Info -->
+                    <div class="device-info-card">
+                        <div class="set-card-title">📡 Qurilma Ma'lumotlari</div>
+                        <div class="device-row">
+                            <span class="device-key">QURILMA</span>
+                            <span class="device-val">ESP32 DevKit v1</span>
+                        </div>
+                        <div class="device-row">
+                            <span class="device-key">SENSOR</span>
+                            <span class="device-val">Capacitive Moisture v1.2</span>
+                        </div>
+                        <div class="device-row">
+                            <span class="device-key">FIRMWARE</span>
+                            <span class="device-val">v2.1.0</span>
+                        </div>
+                        <div class="device-row">
+                            <span class="device-key">WiFi</span>
+                            <span class="device-val" id="wifi-name">Ulanmoqda...</span>
+                        </div>
+                        <div class="device-row">
+                            <span class="device-key">IP MANZIL</span>
+                            <span class="device-val" id="ip-addr">192.168.1.105</span>
+                        </div>
+                        <div class="device-row">
+                            <span class="device-key">FIREBASE</span>
+                            <span class="device-val" style="color: var(--green)">● Ulangan</span>
+                        </div>
+                        <div class="device-row">
+                            <span class="device-key">UPTIME</span>
+                            <span class="device-val" id="uptime-val">0 daqiqa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- .app -->
+
+        <!-- Bottom Nav (mobile) -->
+        <nav class="bottom-nav">
+            <div class="bnav-items">
+                <button class="bnav-btn active" onclick="openTab('dashboard', this, true)"><span>🏠</span><span>Bosh</span></button>
+                <button class="bnav-btn" onclick="openTab('history', this, true)"><span>📊</span><span>Tarix</span></button>
+                <button class="bnav-btn" onclick="openTab('settings', this, true)"><span>⚙️</span><span>Sozlamalar</span></button>
+            </div>
+        </nav>
+
+        <div class="toast" id="toast"></div>
+
+        <script>
+            /* ════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════ */
+            const state = {
+                moisture: 45,
+                pumpOn: false,
+                manualMode: false,
+                totalWater: 12.4,
+                todayWater: 3.2,
+                pumpMinutes: 18,
+                uptime: 0,
+                history: [],
+                dryThreshold: 30,
+                wetThreshold: 60,
+                interval: 30,
+            };
+
+            /* ════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════ */
+            window.addEventListener('load', () => {
+                generateHistory();
+                renderDashboard();
+                renderHistory();
+                drawMiniChart();
+                drawBigChart();
+                startSimulation();
+                startClock();
+                startUptime();
+
+                // wifi
+                document.getElementById('wifi-name').textContent = 'SmartHome_5G';
+            });
+
+            /* ════════════════════════════════════════════
+   CLOCK
+════════════════════════════════════════════ */
+            function startClock() {
+                const el = document.getElementById('clock');
+                setInterval(() => {
+                    el.textContent = new Date().toLocaleTimeString('uz-UZ', { hour12: false });
+                }, 1000);
+            }
+
+            function startUptime() {
+                setInterval(() => {
+                    state.uptime++;
+                    const h = Math.floor(state.uptime / 60);
+                    const m = state.uptime % 60;
+                    const el = document.getElementById('uptime-val');
+                    if (el) el.textContent = h > 0 ? `${h} soat ${m} daqiqa` : `${m} daqiqa`;
+                }, 60000);
+            }
+
+            /* ════════════════════════════════════════════
+   SIMULATION (Firebase o'rniga)
+════════════════════════════════════════════ */
+            function startSimulation() {
+                setInterval(() => {
+                    // Moisture random walk
+                    const delta = (Math.random() - 0.5) * 4;
+                    state.moisture = Math.max(5, Math.min(95, state.moisture + delta));
+
+                    // Auto pump logic
+                    if (!state.manualMode) {
+                        if (state.moisture < state.dryThreshold && !state.pumpOn) {
+                            state.pumpOn = true;
+                        } else if (state.moisture > state.wetThreshold && state.pumpOn) {
+                            state.pumpOn = false;
+                        }
+                    }
+
+                    // Water usage
+                    if (state.pumpOn) {
+                        state.totalWater += 2 / 60;
+                        state.todayWater += 2 / 60;
+                        state.pumpMinutes += 1 / 60;
+                    }
+
+                    // Add to history every ~10s (sim speed)
+                    state.history.push({
+                        time: new Date().toLocaleTimeString('uz-UZ', { hour12: false }),
+                        moisture: Math.round(state.moisture),
+                        pump: state.pumpOn,
+                    });
+                    if (state.history.length > 20) state.history.shift();
+
+                    renderDashboard();
+                    drawMiniChart();
+                    drawBigChart();
+                    renderHistory();
+                }, 3000);
+            }
+
+            /* ════════════════════════════════════════════
+   GENERATE INITIAL HISTORY
+════════════════════════════════════════════ */
+            function generateHistory() {
+                const now = Date.now();
+                for (let i = 19; i >= 0; i--) {
+                    const t = new Date(now - i * 180000);
+                    const m = Math.round(20 + Math.random() * 70);
+                    state.history.push({
+                        time: t.toLocaleTimeString('uz-UZ', { hour12: false }),
+                        moisture: m,
+                        pump: m < 35,
+                    });
+                }
+            }
+
+            /* ════════════════════════════════════════════
+   RENDER DASHBOARD
+════════════════════════════════════════════ */
+            function renderDashboard() {
+                const m = state.moisture;
+                const pct = Math.round(m);
+
+                // Moisture value
+                document.getElementById('moisture-num').textContent = pct;
+
+                // Color
+                const col = m < state.dryThreshold ? '#f87171' : m < state.wetThreshold ? '#fbbf24' : '#34d399';
+
+                document.getElementById('moisture-val').style.color = col;
+
+                // Status badge
+                const stEl = document.getElementById('moisture-status');
+                const stText = m < state.dryThreshold ? "⚠️ Quruq — sug'orish kerak" : m > state.wetThreshold ? '✅ Namlik yetarli' : '💧 Normal holat';
+                const stBg = m < state.dryThreshold ? 'rgba(248,113,113,0.15)' : m > state.wetThreshold ? 'rgba(52,211,153,0.15)' : 'rgba(251,191,36,0.12)';
+                const stBorder = m < state.dryThreshold ? 'rgba(248,113,113,0.3)' : m > state.wetThreshold ? 'rgba(52,211,153,0.3)' : 'rgba(251,191,36,0.25)';
+                stEl.textContent = stText;
+                stEl.style.background = stBg;
+                stEl.style.border = `1px solid ${stBorder}`;
+                stEl.style.color = col;
+
+                // Gauge ring (circumference = 2π×42 ≈ 264)
+                const circ = 264;
+                const offset = circ - (pct / 100) * circ;
+                const gf = document.getElementById('gauge-fill');
+                gf.style.strokeDashoffset = offset;
+                gf.style.stroke = col;
+
+                // Progress bar
+                document.getElementById('prog-fill').style.width = pct + '%';
+                document.getElementById('prog-fill').style.background = col;
+                document.getElementById('prog-thumb').style.left = `calc(${pct}% - 7px)`;
+                document.getElementById('prog-thumb').style.background = col;
+                document.getElementById('prog-thumb').style.color = col;
+
+                // Stats
+                document.getElementById('total-water').textContent = state.totalWater.toFixed(1) + ' L';
+                document.getElementById('today-water').textContent = state.todayWater.toFixed(1) + ' L';
+                document.getElementById('pump-time').textContent = Math.round(state.pumpMinutes) + ' min';
+
+                // Pump
+                const pb = document.getElementById('pump-btn');
+                const ps = document.getElementById('pump-state');
+                const pd = document.getElementById('pump-desc');
+                const pbl = document.getElementById('pump-btn-label');
+
+                if (state.pumpOn) {
+                    pb.classList.add('on');
+                    pb.textContent = '🚿';
+                    ps.textContent = 'YOQILGAN';
+                    ps.style.color = 'var(--green)';
+                    pd.textContent = "Nasos faol ishlayapti. Tuproq sug'orilmoqda.";
+                    pbl.textContent = 'YONIQ';
+                } else {
+                    pb.classList.remove('on');
+                    pb.textContent = '💧';
+                    ps.textContent = "O'CHIRILGAN";
+                    ps.style.color = 'var(--red)';
+                    pd.textContent = "Namlik yetarli. Nasos o'chirilgan holda.";
+                    pbl.textContent = "O'CHIQ";
+                }
+
+                // Mode badge
+                const mb = document.getElementById('mode-badge');
+                mb.textContent = state.manualMode ? "QO'LDA" : 'AVTO';
+                mb.className = 'mode-badge ' + (state.manualMode ? 'mode-manual' : 'mode-auto');
+            }
+
+            /* ════════════════════════════════════════════
+   PUMP TOGGLE
+════════════════════════════════════════════ */
+            function togglePump() {
+                if (!state.manualMode) {
+                    showToast("⚠️ Avval qo'lda rejimni yoqing!");
+                    return;
+                }
+                state.pumpOn = !state.pumpOn;
+                renderDashboard();
+                showToast(state.pumpOn ? '🚿 Nasos yoqildi' : "⏹ Nasos o'chirildi");
+            }
+
+            function toggleManual() {
+                state.manualMode = document.getElementById('manual-toggle').checked;
+                document.getElementById('manual-label').textContent = state.manualMode ? "Qo'lda" : 'Avtomatik';
+                if (!state.manualMode) state.pumpOn = false;
+                renderDashboard();
+                showToast(state.manualMode ? "✋ Qo'lda rejim" : '🤖 Avtomatik rejim');
+            }
+
+            /* ════════════════════════════════════════════
+   MINI CHART
+════════════════════════════════════════════ */
+            function drawMiniChart() {
+                const svg = document.getElementById('mini-chart');
+                const data = state.history.slice(-10);
+                if (data.length < 2) return;
+
+                const W = 500,
+                    H = 120,
+                    PAD = 10;
+                const xStep = (W - PAD * 2) / (data.length - 1);
+                const yScale = (v) => H - PAD - (v / 100) * (H - PAD * 2);
+
+                const pts = data.map((d, i) => `${PAD + i * xStep},${yScale(d.moisture)}`).join(' ');
+                const areapts = `${PAD},${H} ` + pts + ` ${PAD + (data.length - 1) * xStep},${H}`;
+
+                svg.innerHTML = `
+    <defs>
+      <linearGradient id="mcg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#38bdf8" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- grid lines -->
+    ${[25, 50, 75]
+        .map(
+            (v) => `
+      <line x1="${PAD}" y1="${yScale(v)}" x2="${W - PAD}" y2="${yScale(v)}"
+        stroke="rgba(56,189,248,0.08)" stroke-width="1"/>
+    `,
+        )
+        .join('')}
+    <!-- area -->
+    <polygon points="${areapts}" fill="url(#mcg)"/>
+    <!-- line -->
+    <polyline points="${pts}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+    <!-- dots -->
+    ${data
+        .map(
+            (d, i) => `
+      <circle cx="${PAD + i * xStep}" cy="${yScale(d.moisture)}" r="3"
+        fill="${d.pump ? '#34d399' : '#38bdf8'}"
+        stroke="${state.bg}" stroke-width="1"/>
+    `,
+        )
+        .join('')}
+    <!-- threshold lines -->
+    <line x1="${PAD}" y1="${yScale(state.dryThreshold)}"
+          x2="${W - PAD}" y2="${yScale(state.dryThreshold)}"
+      stroke="rgba(248,113,113,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="${PAD}" y1="${yScale(state.wetThreshold)}"
+          x2="${W - PAD}" y2="${yScale(state.wetThreshold)}"
+      stroke="rgba(52,211,153,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+  `;
+            }
+
+            /* ════════════════════════════════════════════
+   BIG CHART
+════════════════════════════════════════════ */
+            function drawBigChart() {
+                const svg = document.getElementById('big-chart');
+                const data = state.history;
+                if (data.length < 2) return;
+
+                const W = 600,
+                    H = 200,
+                    PAD = 16;
+                const xStep = (W - PAD * 2) / (data.length - 1);
+                const yScale = (v) => H - PAD - (v / 100) * (H - PAD * 2);
+
+                const pts = data.map((d, i) => `${PAD + i * xStep},${yScale(d.moisture)}`).join(' ');
+                const areapts = `${PAD},${H} ` + pts + ` ${PAD + (data.length - 1) * xStep},${H}`;
+
+                const gridVals = [0, 25, 50, 75, 100];
+
+                svg.innerHTML = `
+    <defs>
+      <linearGradient id="bcg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#38bdf8" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    ${gridVals
+        .map(
+            (v) => `
+      <line x1="${PAD}" y1="${yScale(v)}" x2="${W - PAD}" y2="${yScale(v)}"
+        stroke="rgba(56,189,248,0.07)" stroke-width="1"/>
+      <text x="${PAD - 4}" y="${yScale(v) + 4}" font-size="9"
+        fill="rgba(56,189,248,0.3)" text-anchor="end" font-family="DM Mono">${v}%</text>
+    `,
+        )
+        .join('')}
+    <polygon points="${areapts}" fill="url(#bcg)"/>
+    <polyline points="${pts}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+    ${data
+        .map((d, i) => {
+            const x = PAD + i * xStep;
+            const y = yScale(d.moisture);
+            const col = d.pump ? '#34d399' : '#38bdf8';
+            return `<circle cx="${x}" cy="${y}" r="${d.pump ? 5 : 3}"
+        fill="${col}" stroke="rgba(7,17,31,0.8)" stroke-width="1"/>`;
+        })
+        .join('')}
+    <line x1="${PAD}" y1="${yScale(state.dryThreshold)}"
+          x2="${W - PAD}" y2="${yScale(state.dryThreshold)}"
+      stroke="rgba(248,113,113,0.4)" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="${W - PAD + 4}" y="${yScale(state.dryThreshold) + 4}"
+      font-size="9" fill="rgba(248,113,113,0.7)" font-family="DM Mono">QURUQ</text>
+    <line x1="${PAD}" y1="${yScale(state.wetThreshold)}"
+          x2="${W - PAD}" y2="${yScale(state.wetThreshold)}"
+      stroke="rgba(52,211,153,0.4)" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="${W - PAD + 4}" y="${yScale(state.wetThreshold) + 4}"
+      font-size="9" fill="rgba(52,211,153,0.7)" font-family="DM Mono">NAM</text>
+  `;
+            }
+
+            /* ════════════════════════════════════════════
+   HISTORY TABLE
+════════════════════════════════════════════ */
+            let histFilter = 'all';
+
+            function setFilter(f, btn) {
+                histFilter = f;
+                document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderHistory();
+            }
+
+            function renderHistory() {
+                const tbody = document.getElementById('hist-tbody');
+                if (!tbody) return;
+
+                let data = [...state.history].reverse();
+                if (histFilter === 'pump') data = data.filter((d) => d.pump);
+                if (histFilter === 'dry') data = data.filter((d) => d.moisture < state.dryThreshold);
+
+                const col = (m) => (m < state.dryThreshold ? '#f87171' : m < state.wetThreshold ? '#fbbf24' : '#34d399');
+
+                tbody.innerHTML = data
+                    .map(
+                        (row) => `
+    <tr>
+      <td>${row.time}</td>
+      <td style="color:${col(row.moisture)}; font-weight:600">${row.moisture}%</td>
+      <td>
+        <div class="hist-bar">
+          <div class="hist-bar-track">
+            <div class="hist-bar-fill"
+              style="width:${row.moisture}%; background:${col(row.moisture)}"></div>
+          </div>
+          <span style="font-size:11px; font-family:'DM Mono'; color:var(--text3);min-width:30px">
+            ${row.moisture}
+          </span>
+        </div>
+      </td>
+      <td>
+        <span class="pump-pill ${row.pump ? 'pill-on' : 'pill-off'}">
+          ${row.pump ? '🚿 YONIQ' : "⏹ O'CHIQ"}
+        </span>
+      </td>
+    </tr>
+  `,
+                    )
+                    .join('');
+            }
+
+            /* ════════════════════════════════════════════
+   SETTINGS
+════════════════════════════════════════════ */
+            let intervalVal = 30;
+
+            function changeInterval(delta) {
+                intervalVal = Math.max(5, Math.min(300, intervalVal + delta));
+                document.getElementById('interval-val').textContent = intervalVal;
+            }
+
+            function saveSettings() {
+                state.dryThreshold = parseInt(document.getElementById('dry-range').value);
+                state.wetThreshold = parseInt(document.getElementById('wet-range').value);
+                state.interval = intervalVal;
+                showToast('✅ Sozlamalar saqlandi!');
+                renderDashboard();
+            }
+
+            /* ════════════════════════════════════════════
+   TABS
+════════════════════════════════════════════ */
+            function openTab(id, btn, isMobile) {
+                // Screens
+                document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+                document.getElementById('screen-' + id).classList.add('active');
+
+                // Desktop tabs
+                if (!isMobile) {
+                    document.querySelectorAll('.nav-tabs .tab').forEach((t) => t.classList.remove('active'));
+                    btn.classList.add('active');
+                } else {
+                    document.querySelectorAll('.bnav-btn').forEach((t) => t.classList.remove('active'));
+                    btn.classList.add('active');
+                }
+
+                // Re-draw charts when switching to history
+                if (id === 'history') {
+                    drawBigChart();
+                    renderHistory();
+                }
+            }
+
+            /* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+            let toastTimer;
+            function showToast(msg) {
+                const t = document.getElementById('toast');
+                t.textContent = msg;
+                t.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+            }
+        </script>
+    </body>
+</html>
